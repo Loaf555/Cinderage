@@ -5,7 +5,8 @@ public class Movement : MonoBehaviour
 
 {
     public float Speed = 5f;
-    Rigidbody2D rigidbody;
+    public Rigidbody2D rigidbody;
+    public Vector2 sidste_retning = Vector2.zero;
 
     void Start()
     {
@@ -38,6 +39,9 @@ public class Movement : MonoBehaviour
 
 
         retning = retning.normalized; //Den laver basically en enhedscirkel
+
+        sidste_retning = retning; //den gemmer den sidste retning du har trykket, så at det er nemmere at bestemme cinderellas animation.
+
         retning *= Speed;
 
         rigidbody.linearVelocity = retning;

@@ -2139,6 +2139,7 @@ GameObject:
   - component: {fileID: 1360539808}
   - component: {fileID: 1360539807}
   - component: {fileID: 1360539811}
+  - component: {fileID: 1360539812}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Enemy
@@ -2245,8 +2246,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0.96503973, b: 0.3679244, a: 1}
+  m_Sprite: {fileID: -701306291, guid: 6c608af7a6b22cb459f8e67fec09e644, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2298,6 +2299,23 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &1360539812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360539806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cae2cd196f1899144a7d3ca33c0e6a16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleSpriteAnimator
+  renderer: {fileID: 1360539809}
+  sprite_lib: {fileID: 7108339969198208228, guid: c91114dd93b7d854b8f98c3e9f4ba313, type: 3}
+  FPS: 12
+  play_on_start: placeholder
+  auto_anim_update: 1
 --- !u!1 &1406418089
 GameObject:
   m_ObjectHideFlags: 0
@@ -2451,6 +2469,8 @@ GameObject:
   - component: {fileID: 1703774920}
   - component: {fileID: 1703774921}
   - component: {fileID: 1703774922}
+  - component: {fileID: 1703774924}
+  - component: {fileID: 1703774925}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2518,9 +2538,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2038157e42c1ed14ba3a03f5392229a0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2607,11 +2627,11 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.5}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -2633,6 +2653,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Attacks
   AttackHitbox: {fileID: 1829360287}
   cam: {fileID: 519420031}
+--- !u!114 &1703774924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703774916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cae2cd196f1899144a7d3ca33c0e6a16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::cinderella_anim_script
+  renderer: {fileID: 1703774918}
+  sprite_lib: {fileID: 7108339969198208228, guid: 36ebf95625aa37043b77c1de5c701edc, type: 3}
+  FPS: 12
+  play_on_start: run
+  auto_anim_update: 1
+--- !u!114 &1703774925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703774916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ee2e220075fd54e82bdf87a275517a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CindAnimController
 --- !u!1 &1829360287
 GameObject:
   m_ObjectHideFlags: 0
