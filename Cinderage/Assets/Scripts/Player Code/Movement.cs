@@ -1,17 +1,18 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Movement : MonoBehaviour
 
 {
     public float Speed = 5f;
     Rigidbody2D rigidbody;
-  
+
     void Start()
     {
         rigidbody = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
+
     void Update()
     {
         Vector2 retning = new Vector2(0, 0);
@@ -42,4 +43,5 @@ public class Movement : MonoBehaviour
         rigidbody.linearVelocity = retning;
 
     }
+   
 }
