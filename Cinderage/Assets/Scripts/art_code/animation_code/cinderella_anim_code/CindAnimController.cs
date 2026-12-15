@@ -61,7 +61,7 @@ public class CindAnimController : MonoBehaviour
     {
         if (cur_anim_state == CindAnimStates.walking)
         {
-            sprite_animator.play_animation("run");
+            sprite_animator.play_animation("walk");
         }
         else if (cur_anim_state == CindAnimStates.iddle){
             sprite_animator.play_animation("iddle");

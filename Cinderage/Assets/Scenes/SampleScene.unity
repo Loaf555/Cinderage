@@ -259,7 +259,7 @@ Camera:
   far clip plane: 1000
   field of view: 75
   orthographic: 0
-  orthographic size: 5
+  orthographic size: 9.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2185,7 +2185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   PlayerTransform: {fileID: 1703774919}
-  speed: 5
+  speed: 3
 --- !u!58 &1360539808
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2337,11 +2337,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleSpriteAnimator
   renderer: {fileID: 1360539809}
-  sprite_lib: {fileID: 7108339969198208228, guid: c91114dd93b7d854b8f98c3e9f4ba313, type: 3}
+  anim_lib: {fileID: 11400000, guid: d1284f2393cfabb498c63402e9547c88, type: 2}
   FPS: 9
+  play_speed_scale: 1
   play_on_start: placeholder
   auto_anim_update: 1
   paused: 0
+  looping: 1
+  animation_finished: 0
 --- !u!1 &1406418089
 GameObject:
   m_ObjectHideFlags: 0
@@ -2694,11 +2697,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::cinderella_anim_script
   renderer: {fileID: 1703774918}
-  sprite_lib: {fileID: 7108339969198208228, guid: 36ebf95625aa37043b77c1de5c701edc, type: 3}
+  anim_lib: {fileID: 11400000, guid: 114479ee3c66eb842960a270cd4c11e8, type: 2}
   FPS: 12
+  play_speed_scale: 1
   play_on_start: run
   auto_anim_update: 1
   paused: 0
+  looping: 1
+  animation_finished: 0
 --- !u!114 &1703774925
 MonoBehaviour:
   m_ObjectHideFlags: 0
