@@ -97,7 +97,7 @@ public class SimpleSpriteAnimator : MonoBehaviour
         return (int)Math.Floor(c_frame);
     }
 
-    public void animation_time_update(float anim_deltatime)
+    public void animation_time_update(float move_frames)
     {
         if (anim == "" || !sprite_lib || !renderer)
         {
@@ -105,7 +105,7 @@ public class SimpleSpriteAnimator : MonoBehaviour
         }
 
         
-        c_frame += Time.deltaTime * FPS;
+        c_frame += move_frames;
         int c_frame_int = get_frame_int();
         if (last_frame_int == c_frame_int)
         {
@@ -144,9 +144,10 @@ public class SimpleSpriteAnimator : MonoBehaviour
         
         if (auto_anim_update && !paused)
         {
-            animation_time_update(Time.deltaTime);
+            animation_time_update(Time.deltaTime * FPS);
+
         }
-        
+
 
 
     }

@@ -41,7 +41,10 @@ public class CindAnimController : MonoBehaviour
         if (!(movement_controller.sidste_retning == Vector2.zero))
         {
             cur_anim_state = CindAnimStates.walking;
-            sprite_animator.renderer.flipX = movement_controller.sidste_retning.x < 0;
+            if (!(movement_controller.sidste_retning.x == 0.0F))
+            {
+                sprite_animator.renderer.flipX = movement_controller.sidste_retning.x < 0;
+            }
         }
         else
         {
