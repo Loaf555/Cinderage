@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
@@ -8,8 +9,9 @@ using UnityEngine.Events;
 public class DestructableDecor : MonoBehaviour
 {
     public List<string> tags_to_collide;
-    public ParticleSystem destruct_particles;
-    public int particle_count = 12;
+    public GameObject destruct_particles_prefab;
+    //public ParticleSystem destruct_particles;
+    //public int particle_count = 12;
     public SpriteRenderer sprite_renderer;
     public Sprite normal_sprite;
     public Sprite destructed_sprite;
@@ -54,12 +56,13 @@ public class DestructableDecor : MonoBehaviour
         
     }
 
-    public void OnTriggerEnter2D(Collider2D collider)
+    public void OnTriggerEnter2D(Collider2D collision)
     {
         if (broken)
         {
             return;
         }
+        Collider2D collider = collision;
         bool collider_has_tag = false;
         int tag_count = tags_to_collide.Count;
         for (int iter=0;tag_count > iter;iter += 1)
@@ -87,13 +90,16 @@ public class DestructableDecor : MonoBehaviour
             col_norm = collider_rigidb.linearVelocity.normalized;
             //print("has rigidb");
         }
-        if (destruct_particles)
+
+        if (destruct_particles_prefab)
         {
-            destruct_particles.transform.eulerAngles = (new Vector3(0.0F, 0.0F, Mathf.Atan2(col_norm.y, col_norm.x)*Mathf.Rad2Deg-90.0F));
-            destruct_particles.Emit(particle_count);
+            Vector3 particle_euler_angles = new Vector3(0.0F, 0.0F, Mathf.Atan2(col_norm.y, col_norm.x) * Mathf.Rad2Deg - 90.0F);
+            GameObject inst = Instantiate(original:destruct_particles_prefab,position:transform.position, rotation:Quaternion.Euler(particle_euler_angles));
+            
         }
         
     }
-
     
+
+
 }
