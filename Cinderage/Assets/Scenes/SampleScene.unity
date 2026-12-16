@@ -259,7 +259,7 @@ Camera:
   far clip plane: 1000
   field of view: 75
   orthographic: 0
-  orthographic size: 9.5
+  orthographic size: 5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2345,6 +2345,15 @@ MonoBehaviour:
   paused: 0
   looping: 1
   animation_finished: 0
+  animation_finished_event:
+    m_PersistentCalls:
+      m_Calls: []
+  animation_started_event:
+    m_PersistentCalls:
+      m_Calls: []
+  animation_looped_event:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1406418089
 GameObject:
   m_ObjectHideFlags: 0
@@ -2697,7 +2706,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::cinderella_anim_script
   renderer: {fileID: 1703774918}
-  anim_lib: {fileID: 11400000, guid: 114479ee3c66eb842960a270cd4c11e8, type: 2}
+  anim_lib: {fileID: 11400000, guid: 336750f162928984d87f5000f44e8fd5, type: 2}
   FPS: 12
   play_speed_scale: 1
   play_on_start: run
@@ -2705,6 +2714,15 @@ MonoBehaviour:
   paused: 0
   looping: 1
   animation_finished: 0
+  animation_finished_event:
+    m_PersistentCalls:
+      m_Calls: []
+  animation_started_event:
+    m_PersistentCalls:
+      m_Calls: []
+  animation_looped_event:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &1703774925
 MonoBehaviour:
   m_ObjectHideFlags: 0

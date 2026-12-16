@@ -10,15 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 0}
-  m_Name: cinderella_anim_lib
+  m_Name: cinderella_anim
   m_EditorClassIdentifier: Assembly-CSharp::SimpleSpriteAnimLibrary
   sprite_lib: {fileID: 7108339969198208228, guid: 36ebf95625aa37043b77c1de5c701edc, type: 3}
   anim_list:
-  - key: walk
-    value:
-      sprite_lib_category: run
-      loop: 1
-      playback_speed_scale: 1
   - key: iddle
     value:
       sprite_lib_category: iddle
@@ -28,4 +23,9 @@ MonoBehaviour:
     value:
       sprite_lib_category: run
       loop: 1
-      playback_speed_scale: 4
+      playback_speed_scale: 2
+  - key: walk
+    value:
+      sprite_lib_category: run
+      loop: 1
+      playback_speed_scale: 1
