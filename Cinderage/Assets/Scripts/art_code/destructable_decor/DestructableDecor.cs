@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEditor;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -56,6 +57,22 @@ public class DestructableDecor : MonoBehaviour
         
     }
 
+    public void destruct(Vector2 direction)
+    {
+        broken = true;
+
+        if (destruct_particles_prefab)
+        {
+            Vector3 particle_euler_angles = new Vector3(destruct_particles_prefab.transform.eulerAngles.x, destruct_particles_prefab.transform.eulerAngles.y, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90.0F);
+            GameObject inst = Instantiate(original: destruct_particles_prefab, position: transform.position, rotation: Quaternion.Euler(particle_euler_angles));
+
+        }
+    }
+    public void destruct_without_dir()
+    {
+        destruct(Vector2.up);
+    }
+
     public void OnTriggerEnter2D(Collider2D collision)
     {
         if (broken)
@@ -83,9 +100,6 @@ public class DestructableDecor : MonoBehaviour
                 return;
             }
         }
-        
-
-        broken = true;
 
         Vector2 col_norm = (collider.transform.position - transform.position).normalized;
         Rigidbody2D collider_rigidb = collider.GetComponent<Rigidbody2D>();
@@ -95,13 +109,9 @@ public class DestructableDecor : MonoBehaviour
             //print("has rigidb");
         }
 
-        if (destruct_particles_prefab)
-        {
-            Vector3 particle_euler_angles = new Vector3(destruct_particles_prefab.transform.eulerAngles.x, destruct_particles_prefab.transform.eulerAngles.y, Mathf.Atan2(col_norm.y, col_norm.x) * Mathf.Rad2Deg - 90.0F);
-            GameObject inst = Instantiate(original:destruct_particles_prefab,position:transform.position, rotation:Quaternion.Euler(particle_euler_angles));
-            
-        }
-        
+        destruct(col_norm);
+
+
     }
     
 
