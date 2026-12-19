@@ -17,6 +17,8 @@ public class DestructableDecor : MonoBehaviour
     public Sprite normal_sprite;
     public Sprite destructed_sprite;
 
+    public bool no_destruct_after_broken = true;
+
     public bool broken
     {
         get { return broken_internal; }
@@ -59,6 +61,10 @@ public class DestructableDecor : MonoBehaviour
 
     public void destruct(Vector2 direction)
     {
+        if (broken && no_destruct_after_broken)
+        {
+            return;
+        }
         broken = true;
 
         if (destruct_particles_prefab)
