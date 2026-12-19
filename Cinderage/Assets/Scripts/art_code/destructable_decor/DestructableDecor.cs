@@ -65,21 +65,25 @@ public class DestructableDecor : MonoBehaviour
         Collider2D collider = collision;
         bool collider_has_tag = false;
         int tag_count = tags_to_collide.Count;
-        for (int iter=0;tag_count > iter;iter += 1)
+        if (tag_count > 0)
         {
-            //print(iter);
-            bool has_tag = collider.CompareTag(tags_to_collide[iter]);
-            if (has_tag)
+            for (int iter = 0; tag_count > iter; iter += 1)
             {
-                //print("YUH UH!!");
-                collider_has_tag = true;
-                break;
+                //print(iter);
+                bool has_tag = collider.CompareTag(tags_to_collide[iter]);
+                if (has_tag)
+                {
+                    //print("YUH UH!!");
+                    collider_has_tag = true;
+                    break;
+                }
+            }
+            if (!collider_has_tag)
+            {
+                return;
             }
         }
-        if (!collider_has_tag)
-        {
-            return;
-        }
+        
 
         broken = true;
 
@@ -93,7 +97,7 @@ public class DestructableDecor : MonoBehaviour
 
         if (destruct_particles_prefab)
         {
-            Vector3 particle_euler_angles = new Vector3(0.0F, 0.0F, Mathf.Atan2(col_norm.y, col_norm.x) * Mathf.Rad2Deg - 90.0F);
+            Vector3 particle_euler_angles = new Vector3(destruct_particles_prefab.transform.eulerAngles.x, destruct_particles_prefab.transform.eulerAngles.y, Mathf.Atan2(col_norm.y, col_norm.x) * Mathf.Rad2Deg - 90.0F);
             GameObject inst = Instantiate(original:destruct_particles_prefab,position:transform.position, rotation:Quaternion.Euler(particle_euler_angles));
             
         }
